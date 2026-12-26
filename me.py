@@ -27,11 +27,13 @@ def load_commands():
             ui.warning(f"could not load {info.name}: {exc}")
             continue
         section_key = getattr(module, "TITLE", info.name.title())
-        title = custom["sections"].get(section_key, section_key)
         for original in getattr(module, "COMMANDS", []):
             mine = custom["commands"].get(original.name, {})
+            group = mine.get("section", section_key)  # set by add / move
+            title = custom["sections"].get(group, group)
             cmd = dataclasses.replace(
                 original, key=original.name, section=title, section_key=section_key,
+                group=group,
                 name=mine.get("name", original.name),
                 help=mine.get("help", original.help))
             if cmd.name in found:

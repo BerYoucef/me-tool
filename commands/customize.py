@@ -53,7 +53,7 @@ def reset(args):
 
 def section(args):
     data = settings.load()
-    titles = {cmd.section.lower(): cmd.section_key for cmd in settings.registry.values()}
+    titles = {title.lower(): key for title, key in settings.categories().items()}
     key = titles.get(args.old.lower())
     if not key:
         ui.error(f"No section called '{args.old}'.")
@@ -61,6 +61,19 @@ def section(args):
     data["sections"][key] = args.new
     settings.save(data)
     print(f"Section {args.old} -> {args.new}")
+
+
+def move(args):
+    cmd = _find(args.command)
+    if not cmd:
+        return 1
+    title = settings.set_category(cmd.key, " ".join(args.category))
+    print(f"{args.command} -> {title}")
+
+
+def _move_args(parser):
+    _one(parser)
+    parser.add_argument("category", nargs="+")
 
 
 def _one(parser):
@@ -84,7 +97,8 @@ def _section_args(parser):
 
 COMMANDS = [
     Command("rename", "Rename a command: rename <old> <new>", rename, _rename_args),
+    Command("move", "Move to a category: move <command> <category>", move, _move_args),
     Command("desc", "Change a description: desc <command> <text>", desc, _desc_args),
-    Command("reset", "Restore a command's original name and text", reset, _one),
+    Command("reset", "Restore original name, text and category", reset, _one),
     Command("section", "Rename a section: section <old> <new>", section, _section_args),
 ]

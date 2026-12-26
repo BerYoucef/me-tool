@@ -1,8 +1,0 @@
-{
-  "commands": {
-    "myscripts": {
-      "name": "rust-installer"
-    }
-  },
-  "sections": {}
-}

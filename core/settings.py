@@ -19,6 +19,25 @@ def load():
     return data
 
 
+def categories():
+    """Shown title -> saved key, for every category in the menu."""
+    return {cmd.section: cmd.group for cmd in registry.values()}
+
+
+def set_category(key, name):
+    """Put a command in a category (existing or new). Returns the shown title."""
+    name = " ".join(name.split())
+    if len(name) < 2 or name.isdigit() or name.lower() in (
+            "all", "help", "exit", "quit", "cls", "clear", "back", "home"):
+        raise ValueError(f"'{name}' can't be used as a category name.")
+    title, group = next(((t, g) for t, g in categories().items()
+                         if t.lower() == name.lower()), (name, name))
+    data = load()
+    data["commands"].setdefault(key, {})["section"] = group
+    save(data)
+    return title
+
+
 def save(data):
     global changed
     with open(PATH, "w", encoding="utf-8") as handle:

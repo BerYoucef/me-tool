@@ -11,3 +11,5 @@ dist/
 Thumbs.db
 desktop.ini
 __pycache__
+usage.json
+names.json

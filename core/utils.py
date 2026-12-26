@@ -20,6 +20,7 @@ class Command:
     key: str = ""          # original name, set by me.py
     section: str = ""      # title shown in the menu
     section_key: str = ""  # original title
+    group: str = ""         # category it is shown in (section_key unless moved)
 
 
 def setup_console():

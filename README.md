@@ -35,7 +35,7 @@ info    battery
 net ip | flush | wifi
 shutdown N    restart N    cancel
 updates [status | pause DAYS | resume | disable | enable]
-add <file or folder>
+add <file or folder> [category]
 rename <old> <new>    desc <command> <text>
 reset <command>       section <old> <new>
 ```
@@ -48,7 +48,8 @@ reset <command>       section <old> <new>
 
 ```
 me add "C:\path\script.py"
-me add "C:\path\my_project"
+me add "C:\path\my_project" Games
+.\me move gitme Projects
 ```
 
 أو انسخها يدوياً إلى `dev/`، ثم أعد تشغيل `me`.
@@ -128,7 +129,7 @@ COMMANDS = [
 ] if os.path.isdir(FOLDER) else []
 ```
 
-هذه الطريقة لملفات `.py` فقط، و `me add` يضيف إلى `dev` وحده.
+هذه الطريقة لملفات `.py` فقط، و `me add` ينسخ إلى `dev` مع إمكانية اختيار قسم العرض.
 
 ### الملفات
 
@@ -172,7 +173,7 @@ info    battery
 net ip | flush | wifi
 shutdown N    restart N    cancel
 updates [status | pause DAYS | resume | disable | enable]
-add <file or folder>
+add <file or folder> [category]
 rename <old> <new>    desc <command> <text>
 reset <command>       section <old> <new>
 ```
@@ -185,7 +186,8 @@ Commands that need administrator rights open a new window and ask for them.
 
 ```
 me add "C:\path\script.py"
-me add "C:\path\my_project"
+me add "C:\path\my_project" Games
+.\me move gitme Projects
 ```
 
 Or copy them into `dev/` yourself, then restart `me`.
@@ -265,7 +267,7 @@ COMMANDS = [
 ] if os.path.isdir(FOLDER) else []
 ```
 
-This reads `.py` files only, and `me add` adds to `dev` only.
+This reads `.py` files only, and `me add` copies into `dev` (the menu category can be any name).
 
 ### Layout
 
