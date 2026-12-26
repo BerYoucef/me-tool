@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+.env
+*.log
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+__pycache__
